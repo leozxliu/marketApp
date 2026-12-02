@@ -670,7 +670,7 @@
   <div class="chart-panel" id="cityChartPanel" style="display:none">
     <div style="margin-bottom:18px;">
       <div style="font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:4px;">City Housing Price Index</div>
-      <div style="font-size:0.8rem;color:var(--muted);">Trailing YoY % &nbsp;&middot;&nbsp; S&amp;P/Case-Shiller (SA) &nbsp;&middot;&nbsp; Austin &amp; Tallahassee via FHFA (quarterly)</div>
+      <div style="font-size:0.8rem;color:var(--muted);">Trailing YoY % &nbsp;&middot;&nbsp; S&amp;P/Case-Shiller (SA) &nbsp;&middot;&nbsp; Austin, Houston &amp; Tallahassee via FHFA (quarterly)</div>
     </div>
 
     <div class="chart-workspace">
@@ -708,9 +708,15 @@
               <span class="dot" style="background:#c77dff"></span> Atlanta
             </button>
             <button class="toggle-btn" id="ctog-5" onclick="toggleCity(5)">
-              <span class="dot" style="background:#ff6b6b"></span> Austin <span style="font-size:0.7em;color:var(--muted);margin-left:3px;">(FHFA)</span>
+              <span class="dot" style="background:#4895ef"></span> Boston
             </button>
             <button class="toggle-btn" id="ctog-6" onclick="toggleCity(6)">
+              <span class="dot" style="background:#2a9d8f"></span> Houston <span style="font-size:0.7em;color:var(--muted);margin-left:3px;">(FHFA)</span>
+            </button>
+            <button class="toggle-btn" id="ctog-7" onclick="toggleCity(7)">
+              <span class="dot" style="background:#ff6b6b"></span> Austin <span style="font-size:0.7em;color:var(--muted);margin-left:3px;">(FHFA)</span>
+            </button>
+            <button class="toggle-btn" id="ctog-8" onclick="toggleCity(8)">
               <span class="dot" style="background:#ff70a6"></span> Tallahassee <span style="font-size:0.7em;color:var(--muted);margin-left:3px;">(FHFA)</span>
             </button>
           </div>
@@ -1014,6 +1020,8 @@
         hpi_sea: data.hpi_sea || [],
         hpi_dal: data.hpi_dal || [],
         hpi_atl: data.hpi_atl || [],
+        hpi_bos: data.hpi_bos || [],
+        hpi_hou: data.hpi_hou || [],
         hpi_aus: data.hpi_aus || [],
         hpi_tal: data.hpi_tal || [],
       };
@@ -1593,6 +1601,8 @@
     { key: 'hpi_sea', label: 'Seattle',        anchor: 780000,  color: '#6bcb77', bg: 'rgba(107,203,119,0.06)' },
     { key: 'hpi_dal', label: 'Dallas',         anchor: 390000,  color: '#ffd166', bg: 'rgba(255,209,102,0.06)' },
     { key: 'hpi_atl', label: 'Atlanta',        anchor: 380000,  color: '#c77dff', bg: 'rgba(199,125,255,0.06)' },
+    { key: 'hpi_bos', label: 'Boston',         anchor: 800000,  color: '#4895ef', bg: 'rgba(72,149,239,0.06)'  },
+    { key: 'hpi_hou', label: 'Houston',        anchor: 335000,  color: '#2a9d8f', bg: 'rgba(42,157,143,0.06)'  },
     { key: 'hpi_aus', label: 'Austin',         anchor: 480000,  color: '#ff6b6b', bg: 'rgba(255,107,107,0.06)' },
     { key: 'hpi_tal', label: 'Tallahassee',    anchor: 310000,  color: '#ff70a6', bg: 'rgba(255,112,166,0.06)' },
   ];

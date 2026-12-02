@@ -51,6 +51,8 @@ SERIES = {
     'hpi_sea':  {'id': 'SEXRSA',         'start': 1990, 'yoy': True},            # S&P/Case-Shiller Seattle
     'hpi_dal':  {'id': 'DAXRSA',         'start': 2000, 'yoy': True},            # S&P/Case-Shiller Dallas
     'hpi_atl':  {'id': 'ATXRSA',         'start': 1991, 'yoy': True},            # S&P/Case-Shiller Atlanta
+    'hpi_bos':  {'id': 'BOXRSA',         'start': 1987, 'yoy': True},            # S&P/Case-Shiller Boston
+    'hpi_hou':  {'id': 'ATNHPIUS26420Q', 'start': 1990, 'yoy': True, 'freq': 'q'},  # FHFA Houston (quarterly)
     'hpi_aus':  {'id': 'ATNHPIUS12420Q', 'start': 1990, 'yoy': True, 'freq': 'q'},  # FHFA Austin (quarterly)
     'hpi_tal':  {'id': 'ATNHPIUS45220Q', 'start': 1990, 'yoy': True, 'freq': 'q'},  # FHFA Tallahassee (quarterly)
     # City-level HPI raw index levels (for the estimated-price levels chart)
@@ -59,6 +61,8 @@ SERIES = {
     'hpi_sea_level': {'id': 'SEXRSA',         'start': 1990, 'yoy': False},
     'hpi_dal_level': {'id': 'DAXRSA',         'start': 2000, 'yoy': False},
     'hpi_atl_level': {'id': 'ATXRSA',         'start': 1991, 'yoy': False},
+    'hpi_bos_level': {'id': 'BOXRSA',         'start': 1987, 'yoy': False},
+    'hpi_hou_level': {'id': 'ATNHPIUS26420Q', 'start': 1990, 'yoy': False, 'freq': 'q'},
     'hpi_aus_level': {'id': 'ATNHPIUS12420Q', 'start': 1990, 'yoy': False, 'freq': 'q'},
     'hpi_tal_level': {'id': 'ATNHPIUS45220Q', 'start': 1990, 'yoy': False, 'freq': 'q'},
     # City-level CPI for Rent of Primary Residence (index, 1982-84=100).
@@ -199,7 +203,7 @@ print(f'  Mortgage: {output["mortgage"][0]["date"]}\u2013{output["mortgage"][-1]
 print(f'  HPI:      {output["hpi"][0]["date"]}\u2013{output["hpi"][-1]["date"]}')
 print(f'  NASDAQ:   {output["nasdaq"][0]["date"]}\u2013{output["nasdaq"][-1]["date"]}')
 print(f'  S&P 500:  {output["sp500"][0]["date"]}\u2013{output["sp500"][-1]["date"]}')
-for city_key in ('hpi_sf', 'hpi_sd', 'hpi_sea', 'hpi_dal', 'hpi_atl', 'hpi_aus', 'hpi_tal'):
+for city_key in ('hpi_sf', 'hpi_sd', 'hpi_sea', 'hpi_dal', 'hpi_atl', 'hpi_bos', 'hpi_hou', 'hpi_aus', 'hpi_tal'):
     d = output[city_key]
     if d:
         print(f'  {city_key.upper():10s} {d[0]["date"]}\u2013{d[-1]["date"]}  ({len(d)} records)')
